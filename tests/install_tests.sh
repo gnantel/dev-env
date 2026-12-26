@@ -33,6 +33,7 @@ test_only_missing_packages_are_installed() {
 test_reinstalling_installs_nothing() {
   fake uname 'echo Linux'
   fake dpkg-query 'echo installed'
+  fake apt-cache 'echo https://cli.github.com/packages'
   check "install succeeds" install_dev_env
   check "sudo is not used" has_no_call sudo
 }
