@@ -11,19 +11,31 @@ create_sandbox() {
   touch "$CALLS"
   suppress_ubuntu_sudo_hint
   local command_name
-  for command_name in sudo apt-get brew curl; do
+  for command_name in sudo apt-get brew curl tmux; do
     fake "$command_name" 'exit 0'
   done
   fake dpkg-query 'exit 1'
+  fake_tmux_plugin_manager
 }
 
 suppress_ubuntu_sudo_hint() { touch "$SANDBOX_HOME/.sudo_as_admin_successful"; }
 
 fake() {
   local command_name="$1" behaviour="$2"
-  printf '#!/bin/bash\necho "$(basename "$0") $*" >> "%s"\n%s\n' "$CALLS" "$behaviour" \
-    > "$SANDBOX/bin/$command_name"
-  chmod +x "$SANDBOX/bin/$command_name"
+  write_fake "$SANDBOX/bin/$command_name" "$behaviour"
+}
+
+write_fake() {
+  local path="$1" behaviour="$2"
+  printf '#!/bin/bash\necho "$(basename "$0") $*" >> "%s"\n%s\n' "$CALLS" "$behaviour" > "$path"
+  chmod +x "$path"
+}
+
+fake_tmux_plugin_manager() {
+  local scripts="$SANDBOX_HOME/.tmux/plugins/tpm/bin"
+  mkdir -p "$scripts"
+  write_fake "$scripts/install_plugins" 'exit 0'
+  write_fake "$scripts/update_plugins" 'exit 0'
 }
 
 install_dev_env() { in_sandbox "$@" "$BASH" "$ROOT/install.sh"; }
