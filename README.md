@@ -41,6 +41,7 @@ Homebrew:
 | `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
 | Coloured `ls` | ✓ | ✓ | ✓ |
 | Prompt with directory and Git branch | ✓ | ✓ | ✓ |
+| Separate command history per tmux pane | ✓ | ✓ | ✓ |
 
 Shell integration works in bash and zsh; your login shell is used.
 
