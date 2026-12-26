@@ -1,6 +1,6 @@
 # Decides which components each platform gets, and in what order.
-# Functions have a dev_env_ prefix because interactive shells will load this
-# file too (issue 5).
+# Sourced by interactive bash and zsh through shell.sh as well as by the
+# scripts, so functions have a dev_env_ prefix and must work in both shells.
 # shellcheck shell=bash
 
 dev_env_platform() {
@@ -22,7 +22,7 @@ dev_env_linux_platform() {
 }
 
 dev_env_default_components() {
-  echo "$(dev_env_prerequisites "$1") cli-tools"
+  echo "$(dev_env_prerequisites "$1") cli-tools local-bin"
 }
 
 # The other components install through these, even when installed by name.

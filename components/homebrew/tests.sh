@@ -8,6 +8,7 @@ test_missing_homebrew_is_installed_first() {
     return
   fi
   fake uname 'echo Darwin'
+  rm "$SANDBOX/bin/brew"
   fake curl "echo cp '$SANDBOX/bin/sudo' '$SANDBOX/bin/brew'"
   check "install succeeds" install_dev_env
   check "downloads the installer" grep -q "^curl .*Homebrew/install" "$CALLS"
