@@ -38,6 +38,7 @@ Homebrew:
 | Git with my defaults | ✓ | ✓ | ✓ |
 | `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
 | Coloured `ls` | ✓ | ✓ | ✓ |
+| Prompt with directory and Git branch | ✓ | ✓ | ✓ |
 
 Shell integration works in bash and zsh; your login shell is used.
 
