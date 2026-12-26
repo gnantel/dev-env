@@ -13,11 +13,19 @@ install_packages() {
     return
   fi
 
-  sudo apt-get update -qq
-  sudo apt-get install -y -qq "${missing[@]}"
+  if [ "$PLATFORM" = macos ]; then
+    brew install "${missing[@]}"
+  else
+    sudo apt-get update -qq
+    sudo apt-get install -y -qq "${missing[@]}"
+  fi
   ok "Installed: ${missing[*]}"
 }
 
 is_package_installed() {
-  [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]
+  if [ "$PLATFORM" = macos ]; then
+    brew list --versions "$1" >/dev/null 2>&1
+  else
+    [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]
+  fi
 }

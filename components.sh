@@ -4,9 +4,15 @@
 # shellcheck shell=bash
 
 dev_env_platform() {
-  if [ "$(uname -s)" != Linux ]; then
-    echo unsupported
-  elif [ -n "${WSL_DISTRO_NAME:-}" ]; then
+  case "$(uname -s)" in
+    Darwin) echo macos ;;
+    Linux) dev_env_linux_platform ;;
+    *) echo unsupported ;;
+  esac
+}
+
+dev_env_linux_platform() {
+  if [ -n "${WSL_DISTRO_NAME:-}" ]; then
     echo wsl
   elif command -v apt-get >/dev/null; then
     echo ubuntu
@@ -15,8 +21,10 @@ dev_env_platform() {
   fi
 }
 
+# Homebrew comes first because the other components install through it.
 dev_env_default_components() {
   case "$1" in
+    macos) echo "homebrew cli-tools" ;;
     ubuntu | wsl) echo "cli-tools" ;;
   esac
 }
