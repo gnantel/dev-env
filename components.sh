@@ -22,7 +22,7 @@ dev_env_linux_platform() {
 }
 
 dev_env_default_components() {
-  echo "$(dev_env_prerequisites "$1") cli-tools local-bin"
+  echo "$(dev_env_prerequisites "$1") cli-tools local-bin ls-colors"
 }
 
 # The other components install through these, even when installed by name.

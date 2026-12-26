@@ -1,4 +1,4 @@
-# Assertions for the tests. A failed one is counted in $FAILURES.
+# Assertions and skips for the tests. A failed assertion is counted in $FAILURES.
 # shellcheck shell=bash
 
 check() {
@@ -27,3 +27,10 @@ is_refused() {
 }
 
 has_no_call() { [ "$(grep -cE "$1" "$CALLS")" -eq 0 ]; }
+
+skip_if_missing() {
+  if command -v "$1" >/dev/null; then
+    return 1
+  fi
+  echo "  skipped: $1 is not installed"
+}

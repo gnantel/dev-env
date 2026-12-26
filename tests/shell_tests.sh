@@ -47,8 +47,7 @@ test_bash_loads_the_integration() {
 }
 
 test_zsh_loads_the_integration() {
-  if [ -z "$(command -v zsh)" ]; then
-    echo "  skipped: zsh is not installed"
+  if skip_if_missing zsh; then
     return
   fi
   check_shell_integration zsh zsh
