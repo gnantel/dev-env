@@ -16,6 +16,12 @@ missing gets installed.
 On a new Mac, the first `git` command offers to install the Xcode Command Line
 Tools; accept, then clone.
 
+To install only some of the tools, name their components:
+
+```bash
+~/dev-env/install.sh cli-tools
+```
+
 ## What you get
 
 | Component | Ubuntu | WSL | macOS |

@@ -37,6 +37,30 @@ test_reinstalling_installs_nothing() {
   check "sudo is not used" has_no_call sudo
 }
 
+test_component_is_installed_by_name() {
+  fake uname 'echo Linux'
+  check "install succeeds" install_components_by_name cli-tools
+  check "installs it" grep -q "^sudo apt-get install .*jq tree" "$CALLS"
+}
+
+test_macos_component_is_installed_with_homebrew() {
+  fake uname 'echo Darwin'
+  fake brew 'exit 0'
+  check "install succeeds" install_components_by_name cli-tools
+  check_equal "components" "homebrew cli-tools" "$(installed_components cli-tools)"
+}
+
+installed_components() {
+  install_components_by_name "$@" | sed -n 's/.*==>[^ ]* //p' | grep -v Done | xargs
+}
+
+test_unknown_component_is_refused() {
+  fake uname 'echo Linux'
+  check "install fails" is_refused install_components_by_name cli-tools nonsense
+  check "names in one argument are refused" is_refused install_components_by_name "cli-tools cli-tools"
+  check "nothing is installed" has_no_call install
+}
+
 test_unsupported_platform_is_refused() {
   fake uname 'echo FreeBSD'
   check "install fails" is_refused install_dev_env
