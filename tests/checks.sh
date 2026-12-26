@@ -12,6 +12,14 @@ check() {
   fi
 }
 
+check_equal() {
+  local description="$1" expected="$2" actual="$3"
+  if [ "$expected" != "$actual" ]; then
+    description="$description: expected '$expected', got '$actual'"
+  fi
+  check "$description" [ "$expected" = "$actual" ]
+}
+
 is_refused() {
   if "$@"; then
     return 1

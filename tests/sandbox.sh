@@ -20,9 +20,12 @@ fake() {
   chmod +x "$SANDBOX/bin/$command_name"
 }
 
-install_dev_env() {
-  env -u WSL_DISTRO_NAME HOME="$SANDBOX/home" PATH="$SANDBOX/bin:$PATH" "$@" \
-    "$BASH" "$ROOT/install.sh" </dev/null
+install_dev_env() { in_sandbox "$@" "$BASH" "$ROOT/install.sh"; }
+
+install_components_by_name() { in_sandbox "$BASH" "$ROOT/install.sh" "$@"; }
+
+in_sandbox() {
+  env -u WSL_DISTRO_NAME HOME="$SANDBOX/home" PATH="$SANDBOX/bin:$PATH" "$@" </dev/null
 }
 
 remove_sandbox() { rm -rf "$SANDBOX"; }

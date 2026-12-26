@@ -21,10 +21,13 @@ dev_env_linux_platform() {
   fi
 }
 
-# Homebrew comes first because the other components install through it.
 dev_env_default_components() {
+  echo "$(dev_env_prerequisites "$1") cli-tools"
+}
+
+# The other components install through these, even when installed by name.
+dev_env_prerequisites() {
   case "$1" in
-    macos) echo "homebrew cli-tools" ;;
-    ubuntu | wsl) echo "cli-tools" ;;
+    macos) echo "homebrew" ;;
   esac
 }
