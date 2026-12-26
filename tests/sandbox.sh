@@ -5,13 +5,19 @@
 
 create_sandbox() {
   SANDBOX="$(mktemp -d)"
+  SANDBOX_HOME="$SANDBOX/home"
   CALLS="$SANDBOX/calls"
-  mkdir -p "$SANDBOX/bin" "$SANDBOX/home"
+  mkdir -p "$SANDBOX/bin" "$SANDBOX_HOME"
   touch "$CALLS"
-  fake sudo 'exit 0'
-  fake apt-get 'exit 0'
+  suppress_ubuntu_sudo_hint
+  local command_name
+  for command_name in sudo apt-get brew curl; do
+    fake "$command_name" 'exit 0'
+  done
   fake dpkg-query 'exit 1'
 }
+
+suppress_ubuntu_sudo_hint() { touch "$SANDBOX_HOME/.sudo_as_admin_successful"; }
 
 fake() {
   local command_name="$1" behaviour="$2"
@@ -20,9 +26,11 @@ fake() {
   chmod +x "$SANDBOX/bin/$command_name"
 }
 
-install_dev_env() {
-  env -u WSL_DISTRO_NAME HOME="$SANDBOX/home" PATH="$SANDBOX/bin:$PATH" "$@" \
-    "$BASH" "$ROOT/install.sh" </dev/null
+install_dev_env() { in_sandbox "$@" "$BASH" "$ROOT/install.sh"; }
+
+in_sandbox() {
+  env -u ZDOTDIR -u PROMPT_COMMAND -u WSL_DISTRO_NAME \
+    HOME="$SANDBOX_HOME" PATH="$SANDBOX/bin:$PATH" SHELL=/bin/bash "$@" </dev/null
 }
 
 remove_sandbox() { rm -rf "$SANDBOX"; }

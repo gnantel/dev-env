@@ -1,6 +1,6 @@
 # Decides which components each platform gets, and in what order.
-# Functions have a dev_env_ prefix because interactive shells will load this
-# file too (issue 5).
+# Sourced by interactive bash and zsh through shell.sh as well as by the
+# scripts, so functions have a dev_env_ prefix and must work in both shells.
 # shellcheck shell=bash
 
 dev_env_platform() {
@@ -24,7 +24,7 @@ dev_env_linux_platform() {
 # Homebrew comes first because the other components install through it.
 dev_env_default_components() {
   case "$1" in
-    macos) echo "homebrew cli-tools" ;;
-    ubuntu | wsl) echo "cli-tools" ;;
+    macos) echo "homebrew cli-tools local-bin" ;;
+    ubuntu | wsl) echo "cli-tools local-bin" ;;
   esac
 }

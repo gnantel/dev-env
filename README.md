@@ -11,7 +11,7 @@ git clone https://github.com/gnantel/dev-env.git ~/dev-env
 ```
 
 The platform is detected automatically. Re-running is safe: only what is
-missing gets installed.
+missing gets installed. If you move the checkout, run `install.sh` again.
 
 On a new Mac, the first `git` command offers to install the Xcode Command Line
 Tools; accept, then clone.
@@ -22,12 +22,23 @@ Tools; accept, then clone.
 |---|---|---|---|
 | Package manager | apt | apt | Homebrew |
 | Common utilities (curl, jq, tree, wget and similar) | ✓ | ✓ | ✓ |
+| `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
+
+Shell integration works in bash and zsh; your login shell is used.
 
 ## How it is organised
 
-Each component is a folder in `components/` with an `install.sh`. To add one,
-create its folder and add its name to `components.sh`, which lists what each
-platform gets.
+Each component is a folder in `components/` with only the files it needs:
+
+| File | Runs |
+|---|---|
+| `install.sh` | from the main `install.sh` |
+| `shell.sh` | in every interactive shell |
+| `shell.bash`, `shell.zsh` | in that shell only |
+| `tests.sh` | from `tests/run.sh` |
+
+To add a component, create its folder and add its name to `components.sh`,
+which lists what each platform gets.
 
 The install scripts must run on bash 3.2, the version macOS ships.
 
