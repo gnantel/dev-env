@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Sets up the development environment, or with arguments only the named
-# components:
+# Sets up the development environment and hooks it into the shell. With
+# arguments, installs only the named components:
 #   install.sh [component...]
 # Safe to re-run at any time.
 # Must stay compatible with bash 3.2, the version macOS ships.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_LINK="$HOME/.config/dev-env"
 
 source "$ROOT/output.sh"
 source "$ROOT/components.sh"
@@ -20,7 +21,9 @@ main() {
   else
     install_named_components "$@"
   fi
-  info "Done."
+  link_checkout
+  hook_into_shell
+  info "Done. Open a new shell to pick up the changes."
 }
 
 install_default_components() {
@@ -48,6 +51,61 @@ require_known_component() {
   done
   warn "Unknown component: $1. Available on $PLATFORM: $available"
   return 1
+}
+
+# The shell startup file refers to this link, so the checkout can move:
+# re-running install.sh from its new location is enough.
+link_checkout() {
+  if [ "$ROOT" -ef "$CONFIG_LINK" ]; then
+    return
+  fi
+  if exists_as_non_link "$CONFIG_LINK"; then
+    warn "$CONFIG_LINK is not a link to this checkout: move it away, then re-run"
+    return 1
+  fi
+  mkdir -p "$(dirname "$CONFIG_LINK")"
+  ln -sfn "$ROOT" "$CONFIG_LINK"
+}
+
+exists_as_non_link() { [ -e "$1" ] && [ ! -L "$1" ]; }
+
+hook_into_shell() {
+  local startup_file
+  # shellcheck disable=SC2016 # $HOME is expanded by the startup file
+  local hook='[ -r "$HOME/.config/dev-env/shell.sh" ] && . "$HOME/.config/dev-env/shell.sh"'
+  startup_file="$(shell_startup_file)"
+
+  if grep -qF "$hook" "$startup_file" 2>/dev/null; then
+    ok "Shell integration already in $startup_file"
+    return
+  fi
+  printf '\n# Development environment (dev-env)\n%s\n' "$hook" >> "$startup_file"
+  ok "Shell integration added to $startup_file"
+}
+
+shell_startup_file() {
+  case "$(basename "${SHELL:-bash}")" in
+    zsh) echo "${ZDOTDIR:-$HOME}/.zshrc" ;;
+    *) bash_startup_file ;;
+  esac
+}
+
+# macOS terminals start login shells, which skip .bashrc and read only the
+# first of these files that exists.
+bash_startup_file() {
+  if [ "$PLATFORM" != macos ]; then
+    echo "$HOME/.bashrc"
+    return
+  fi
+
+  local candidate
+  for candidate in "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.profile"; do
+    if [ -f "$candidate" ]; then
+      echo "$candidate"
+      return
+    fi
+  done
+  echo "$HOME/.bash_profile"
 }
 
 main "$@"

@@ -9,7 +9,6 @@ test_ubuntu_updates_with_apt() {
 
 test_macos_updates_with_homebrew() {
   fake uname 'echo Darwin'
-  fake brew 'exit 0'
   check "update succeeds" update_dev_env
   check "Homebrew upgrades" grep -qx "brew upgrade" "$CALLS"
   check "neither apt nor sudo is used" has_no_call "apt-get|sudo"

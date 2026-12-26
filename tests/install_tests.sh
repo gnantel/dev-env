@@ -45,7 +45,6 @@ test_component_is_installed_by_name() {
 
 test_macos_component_is_installed_with_homebrew() {
   fake uname 'echo Darwin'
-  fake brew 'exit 0'
   check "install succeeds" install_components_by_name cli-tools
   check_equal "components" "homebrew cli-tools" "$(installed_components cli-tools)"
 }
