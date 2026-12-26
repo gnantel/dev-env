@@ -34,6 +34,7 @@ update_dev_env() { in_sandbox "$BASH" "$ROOT/update.sh"; }
 
 in_sandbox() {
   env -u ZDOTDIR -u PROMPT_COMMAND -u WSL_DISTRO_NAME \
+    -u XDG_CONFIG_HOME -u GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM=1 \
     HOME="$SANDBOX_HOME" PATH="$SANDBOX/bin:$PATH" SHELL=/bin/bash "$@" </dev/null
 }
 

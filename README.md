@@ -35,10 +35,14 @@ Homebrew:
 |---|---|---|---|
 | Package manager | apt | apt | Homebrew |
 | Common utilities (curl, jq, tree, wget and similar) | ✓ | ✓ | ✓ |
+| Git with my defaults | ✓ | ✓ | ✓ |
 | `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
 | Coloured `ls` | ✓ | ✓ | ✓ |
 
 Shell integration works in bash and zsh; your login shell is used.
+
+Git asks for your name and email if they aren't set. They are never stored in
+this repository.
 
 ## How it is organised
 
