@@ -1,4 +1,4 @@
-# Progress messages for install.sh and the components it runs.
+# Progress messages for install.sh, update.sh and the components they run.
 # shellcheck shell=bash
 
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
