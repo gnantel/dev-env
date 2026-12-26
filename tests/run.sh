@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs all tests, with the bash that runs this script. Nothing real is
-# installed: see sandbox.sh.
+# installed: see sandbox.sh. The zsh tests are skipped where zsh is missing.
 set -uo pipefail
 
 TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -10,6 +10,7 @@ FAILURES=0
 source "$TESTS_DIR/sandbox.sh"
 source "$TESTS_DIR/checks.sh"
 source "$TESTS_DIR/install_tests.sh"
+source "$TESTS_DIR/shell_tests.sh"
 for component_tests in "$ROOT"/components/*/tests.sh; do
   # shellcheck source=/dev/null
   source "$component_tests"
