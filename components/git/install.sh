@@ -29,8 +29,10 @@ ensure_git_identity() {
 
 git_setting_outside_any_repository() { git -C / config "$1"; }
 
+# The editor set above comes with macOS. Elsewhere cli-tools has it too, but
+# `install.sh git` runs without cli-tools.
 if [ "$PLATFORM" = macos ]; then
-  install_packages git # macOS comes with vim, the editor set above
+  install_packages git
 else
   install_packages git vim
 fi
