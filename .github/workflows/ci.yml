@@ -1,0 +1,28 @@
+# Lints and tests the scripts, then runs the real install twice to prove that
+# it can be re-run. WSL is only covered by the tests.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: git ls-files '*.sh' | xargs shellcheck -x -P SCRIPTDIR
+
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/run.sh
+      - run: ./install.sh
+      - run: ./install.sh
+      - name: Check the installed tools
+        run: for tool in curl jq tree unzip vim wget zip; do command -v $tool || exit 1; done
