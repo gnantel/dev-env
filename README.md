@@ -36,6 +36,7 @@ Homebrew:
 | Package manager | apt | apt | Homebrew |
 | Common utilities (curl, jq, tree, wget and similar) | ✓ | ✓ | ✓ |
 | `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
+| Coloured `ls` | ✓ | ✓ | ✓ |
 
 Shell integration works in bash and zsh; your login shell is used.
 
