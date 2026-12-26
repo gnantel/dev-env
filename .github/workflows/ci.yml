@@ -33,6 +33,6 @@ jobs:
       - run: /bin/bash install.sh
       - run: /bin/bash install.sh
       - name: Check the installed tools
-        run: for tool in curl jq tree unzip vim wget zip; do command -v $tool || exit 1; done
+        run: for tool in curl jq tmux tree unzip vim wget zip; do command -v $tool || exit 1; done
       - name: Check the shell integration
         run: ${{ matrix.shell }} -i -c 'typeset -f dev_env_platform'

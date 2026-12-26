@@ -36,6 +36,7 @@ Homebrew:
 | Package manager | apt | apt | Homebrew |
 | Common utilities (curl, jq, tree, wget and similar) | ✓ | ✓ | ✓ |
 | Git with my defaults | ✓ | ✓ | ✓ |
+| tmux, with sessions restored after a restart | ✓ | ✓ | ✓ |
 | `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
 | Coloured `ls` | ✓ | ✓ | ✓ |
 | Prompt with directory and Git branch | ✓ | ✓ | ✓ |
