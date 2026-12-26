@@ -22,6 +22,13 @@ To install only some of the tools, name their components:
 ~/dev-env/install.sh cli-tools
 ```
 
+To update the installed tools, including everything else managed by apt or
+Homebrew:
+
+```bash
+~/dev-env/update.sh
+```
+
 ## What you get
 
 | Component | Ubuntu | WSL | macOS |
@@ -31,9 +38,10 @@ To install only some of the tools, name their components:
 
 ## How it is organised
 
-Each component is a folder in `components/` with an `install.sh`. To add one,
-create its folder and add its name to `components.sh`, which lists what each
-platform gets.
+Each component is a folder in `components/` with an `install.sh`, an
+`update.sh` or both, run by the main script of the same name. To add one, create
+its folder and add its name to `components.sh`, which lists what each platform
+gets.
 
 The install scripts must run on bash 3.2, the version macOS ships.
 
