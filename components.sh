@@ -21,10 +21,10 @@ dev_env_linux_platform() {
   fi
 }
 
-# Homebrew comes first because the other components install through it.
+# The package manager comes first because the other components install through it.
 dev_env_default_components() {
   case "$1" in
     macos) echo "homebrew cli-tools" ;;
-    ubuntu | wsl) echo "cli-tools" ;;
+    ubuntu | wsl) echo "apt cli-tools" ;;
   esac
 }

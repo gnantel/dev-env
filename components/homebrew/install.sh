@@ -2,9 +2,7 @@
 # Xcode Command Line Tools.
 # shellcheck shell=bash
 
-has_brew() { command -v brew >/dev/null; }
-
-has_brew || source "$ROOT/components/homebrew/shell.sh"
+source "$ROOT/components/homebrew/ensure-on-path.sh"
 
 if has_brew; then
   ok "Homebrew already installed"

@@ -10,6 +10,7 @@ FAILURES=0
 source "$TESTS_DIR/sandbox.sh"
 source "$TESTS_DIR/checks.sh"
 source "$TESTS_DIR/install_tests.sh"
+source "$TESTS_DIR/update_tests.sh"
 for component_tests in "$ROOT"/components/*/tests.sh; do
   # shellcheck source=/dev/null
   source "$component_tests"
