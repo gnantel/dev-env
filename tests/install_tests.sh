@@ -13,6 +13,15 @@ test_wsl_installs_the_common_utilities() {
   check "installs them with apt" grep -q "^sudo apt-get install .*jq tree" "$CALLS"
 }
 
+test_macos_installs_the_common_utilities() {
+  fake uname 'echo Darwin'
+  # shellcheck disable=SC2016 # expanded by the fake
+  fake brew '[ "$1" != list ]'
+  check "install succeeds" install_dev_env
+  check "installs them with Homebrew" grep -qx "brew install jq tree wget" "$CALLS"
+  check "neither apt nor sudo is used" has_no_call "apt-get|sudo"
+}
+
 test_only_missing_packages_are_installed() {
   fake uname 'echo Linux'
   # shellcheck disable=SC2016 # expanded by the fake
