@@ -29,5 +29,6 @@ dev_env_default_components() {
 dev_env_prerequisites() {
   case "$1" in
     macos) echo "homebrew" ;;
+    ubuntu | wsl) echo "apt" ;;
   esac
 }
