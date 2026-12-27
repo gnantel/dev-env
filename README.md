@@ -50,6 +50,14 @@ this repository.
 If you aren't logged in to GitHub, the install starts the login in your browser.
 Git then uses that login.
 
+### Optional components
+
+These are installed only by name, for example `~/dev-env/install.sh ssh-keychain`:
+
+| Component | What it does |
+|---|---|
+| `ssh-keychain` | Asks for the passphrase of `~/.ssh/id_ed25519` once per reboot, or once ever on macOS |
+
 ## How it is organised
 
 Each component is a folder in `components/` with only the files it needs:
@@ -63,7 +71,7 @@ Each component is a folder in `components/` with only the files it needs:
 | `tests.sh` | from `tests/run.sh` |
 
 To add a component, create its folder and add its name to `components.sh`,
-which lists what each platform gets.
+which lists what each platform gets and what is optional.
 
 The install scripts must run on bash 3.2, the version macOS ships.
 

@@ -76,7 +76,7 @@ checkout_with_sample_component() {
   local checkout="$SANDBOX/checkout"
   mkdir -p "$checkout/components/sample"
   cp "$ROOT/shell.sh" "$checkout"
-  printf '%s\n' 'dev_env_platform() { :; }' 'dev_env_default_components() { echo sample; }' \
+  printf '%s\n' 'dev_env_platform() { :; }' 'dev_env_components() { echo sample; }' \
     > "$checkout/components.sh"
   echo 'printf "shared "' > "$checkout/components/sample/shell.sh"
   echo 'printf "bash "' > "$checkout/components/sample/shell.bash"
