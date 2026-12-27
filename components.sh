@@ -21,6 +21,10 @@ dev_env_linux_platform() {
   fi
 }
 
+dev_env_components() {
+  echo "$(dev_env_default_components "$1") $(dev_env_optional_components)"
+}
+
 dev_env_default_components() {
   echo "$(dev_env_prerequisites "$1") cli-tools git github-cli tmux local-bin ls-colors prompt"
 }
@@ -32,3 +36,7 @@ dev_env_prerequisites() {
     ubuntu | wsl) echo "apt" ;;
   esac
 }
+
+# Their shell scripts run on every machine, so they must do nothing where the
+# component isn't installed.
+dev_env_optional_components() { echo "ssh-keychain"; }

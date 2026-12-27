@@ -30,6 +30,7 @@ install_default_components() {
   info "Setting up $PLATFORM"
   # shellcheck disable=SC2046 # one argument per component
   run_components install $(dev_env_default_components "$PLATFORM")
+  info "Optional components, installed with install.sh <component>: $(dev_env_optional_components)"
 }
 
 install_named_components() {
@@ -43,7 +44,7 @@ install_named_components() {
 
 require_known_component() {
   local available component
-  available="$(dev_env_default_components "$PLATFORM")"
+  available="$(dev_env_components "$PLATFORM")"
   for component in $available; do
     if [ "$component" = "$1" ]; then
       return

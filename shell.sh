@@ -17,7 +17,7 @@ dev_env_load_shell_integration() {
     shell_name=zsh
   fi
 
-  for component in $(dev_env_default_components "$(dev_env_platform)"); do
+  for component in $(dev_env_components "$(dev_env_platform)"); do
     dev_env_load_component "$component" "$shell_name"
   done
 }

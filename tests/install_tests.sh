@@ -54,6 +54,12 @@ installed_components() {
   install_components_by_name "$@" | sed -n 's/.*==>[^ ]* //p' | grep -v Done | xargs
 }
 
+test_optional_components_are_only_listed() {
+  fake uname 'echo Linux'
+  check "they are listed" grep -q "Optional components.*ssh-keychain" <(install_dev_env)
+  check "they are not installed" has_no_call "install .*keychain"
+}
+
 test_unknown_component_is_refused() {
   fake uname 'echo Linux'
   check "install fails" is_refused install_components_by_name cli-tools nonsense
