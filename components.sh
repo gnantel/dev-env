@@ -27,6 +27,9 @@ dev_env_components() {
 
 dev_env_default_components() {
   echo "$(dev_env_prerequisites "$1") cli-tools git github-cli tmux local-bin ls-colors prompt history"
+  if [ "$1" = wsl ]; then
+    echo wsl-browser
+  fi
 }
 
 # The other components install through these, even when installed by name.
