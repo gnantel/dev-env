@@ -1,5 +1,6 @@
-# Lints and tests the scripts, then runs the real install on both systems,
-# twice to prove that it can be re-run. WSL is only covered by the tests.
+# Lints and tests the scripts, then runs the real install on both systems:
+# twice to prove that it can be re-run, then with the optional components. WSL
+# is only covered by the tests.
 name: CI
 
 on:
@@ -32,7 +33,13 @@ jobs:
       - run: /bin/bash tests/run.sh
       - run: /bin/bash install.sh
       - run: /bin/bash install.sh
+      - run: source components.sh && /bin/bash install.sh $(dev_env_optional_components)
       - name: Check the installed tools
         run: for tool in curl gh jq tmux tree unzip vim wget zip; do command -v $tool || exit 1; done
       - name: Check the shell integration
-        run: ${{ matrix.shell }} -i -c 'typeset -f dev_env_platform'
+        run: |
+          ${{ matrix.shell }} -i -c '
+            command -v copilot &&
+              typeset -f __git_ps1 && echo "$PS1" | grep __git_ps1 &&
+              echo "$HISTFILE" | grep _history.d
+          '
