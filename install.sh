@@ -60,12 +60,17 @@ link_checkout() {
   if [ "$ROOT" -ef "$CONFIG_LINK" ]; then
     return
   fi
-  if exists_as_non_link "$CONFIG_LINK"; then
-    warn "$CONFIG_LINK is not a link to this checkout: move it away, then re-run"
+  link_to_checkout "$ROOT" "$CONFIG_LINK"
+}
+
+link_to_checkout() {
+  local source_path="$1" link="$2"
+  if exists_as_non_link "$link"; then
+    warn "$link is not a link to this checkout: move it away, then re-run"
     return 1
   fi
-  mkdir -p "$(dirname "$CONFIG_LINK")"
-  ln -sfn "$ROOT" "$CONFIG_LINK"
+  mkdir -p "$(dirname "$link")"
+  ln -sfn "$source_path" "$link"
 }
 
 exists_as_non_link() { [ -e "$1" ] && [ ! -L "$1" ]; }
