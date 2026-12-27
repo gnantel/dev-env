@@ -67,11 +67,6 @@ check_shell_integration() {
     "$(in_sandbox "$shell_path" -i -c : 2>/dev/null)"
 }
 
-link_checkout_in_sandbox() {
-  mkdir -p "$SANDBOX_HOME/.config"
-  ln -sfn "$1" "$SANDBOX_HOME/.config/dev-env"
-}
-
 checkout_with_sample_component() {
   local checkout="$SANDBOX/checkout"
   mkdir -p "$checkout/components/sample"

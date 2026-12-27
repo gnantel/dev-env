@@ -42,6 +42,7 @@ Homebrew:
 | Coloured `ls` | ✓ | ✓ | ✓ |
 | Prompt with directory and Git branch | ✓ | ✓ | ✓ |
 | Separate command history per tmux pane | ✓ | ✓ | ✓ |
+| GNOME Keyring, unlocked from the first shell | | ✓ | |
 | Links open in the Windows browser | | ✓ | |
 
 Shell integration works in bash and zsh; your login shell is used.

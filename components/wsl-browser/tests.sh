@@ -10,11 +10,7 @@ test_only_wsl_opens_links_in_windows() {
   check_equal "browser already set" mine "$(browser_in_new_shell WSL_DISTRO_NAME=Ubuntu BROWSER=mine)"
 }
 
-browser_in_new_shell() {
-  link_checkout_in_sandbox "$ROOT"
-  echo '. "$HOME/.config/dev-env/shell.sh"' > "$SANDBOX_HOME/.bashrc"
-  in_sandbox BROWSER= "$@" "$BASH" -i -c 'echo "$BROWSER"' 2>/dev/null
-}
+browser_in_new_shell() { in_new_shell BROWSER= "$@" 'echo "$BROWSER"'; }
 
 test_wsl_installs_wslu_by_default() {
   fake uname 'echo Linux'
