@@ -42,4 +42,4 @@ dev_env_prerequisites() {
 
 # Their shell scripts run on every machine, so they must do nothing where the
 # component isn't installed.
-dev_env_optional_components() { echo "ssh-keychain"; }
+dev_env_optional_components() { echo "copilot-cli ssh-keychain"; }
