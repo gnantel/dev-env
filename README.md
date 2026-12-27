@@ -47,8 +47,8 @@ Shell integration works in bash and zsh; your login shell is used.
 Git asks for your name and email if they aren't set. They are never stored in
 this repository.
 
-Log in to GitHub with `gh auth login`, then re-run `install.sh` to let Git use
-that login.
+If you aren't logged in to GitHub, the install starts the login in your browser.
+Git then uses that login.
 
 ## How it is organised
 

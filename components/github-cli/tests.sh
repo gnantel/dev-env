@@ -17,9 +17,9 @@ test_git_uses_the_github_cli_login() {
   check "Git is set up" grep -q "^gh auth setup-git" "$CALLS"
 }
 
-test_missing_github_login_does_not_stop_the_install() {
+test_missing_github_login_does_not_block_without_a_terminal() {
   fake uname 'echo Linux'
   fake gh 'exit 1'
   check "install succeeds" install_components_by_name github-cli
-  check "Git is left alone" has_no_call "gh auth setup-git"
+  check "neither logs in nor sets up Git" has_no_call "gh auth (login|setup-git)"
 }

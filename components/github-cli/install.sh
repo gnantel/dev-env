@@ -25,13 +25,17 @@ add_github_cli_apt_repository() {
 }
 
 use_github_cli_for_git_credentials() {
-  if gh auth status --hostname github.com >/dev/null 2>&1; then
+  if is_logged_in_to_github || log_in_to_github; then
     gh auth setup-git --hostname github.com
     ok "Git uses GitHub CLI for credentials"
   else
     warn "GitHub CLI is not logged in. Run: gh auth login, then re-run install.sh"
   fi
 }
+
+is_logged_in_to_github() { gh auth status --hostname github.com >/dev/null 2>&1; }
+
+log_in_to_github() { [ -t 0 ] && gh auth login --hostname github.com --git-protocol https --web; }
 
 install_github_cli
 use_github_cli_for_git_credentials
