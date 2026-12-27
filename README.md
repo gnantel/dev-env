@@ -56,6 +56,7 @@ These are installed only by name, for example `~/dev-env/install.sh ssh-keychain
 
 | Component | What it does |
 |---|---|
+| `copilot-cli` | GitHub Copilot CLI |
 | `ssh-keychain` | Asks for the passphrase of `~/.ssh/id_ed25519` once per reboot, or once ever on macOS |
 
 ## How it is organised
