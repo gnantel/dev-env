@@ -4,7 +4,8 @@
 # shellcheck disable=SC2016 # the fakes expand their own arguments
 
 create_sandbox() {
-  SANDBOX="$(mktemp -d)"
+  # The default folder on macOS is too long for the path of a socket.
+  SANDBOX="$(mktemp -d /tmp/dev-env.XXXXXX)"
   SANDBOX_HOME="$SANDBOX/home"
   CALLS="$SANDBOX/calls"
   mkdir -p "$SANDBOX/bin" "$SANDBOX_HOME"
