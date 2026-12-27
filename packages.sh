@@ -1,5 +1,5 @@
-# Installs packages with the platform's package manager. Only missing ones are
-# installed, so a re-run needs neither sudo nor network.
+# Installs packages with the platform's package manager. install_packages skips
+# installed ones, so a re-run needs neither sudo nor network.
 # shellcheck shell=bash
 
 install_packages() {
@@ -15,11 +15,10 @@ install_packages() {
 
   if [ "$PLATFORM" = macos ]; then
     brew install "${missing[@]}"
+    ok "Installed: ${missing[*]}"
   else
-    sudo apt-get update -qq
-    sudo apt-get install -y -qq "${missing[@]}"
+    install_with_apt "${missing[@]}"
   fi
-  ok "Installed: ${missing[*]}"
 }
 
 is_package_installed() {
@@ -28,4 +27,10 @@ is_package_installed() {
   else
     [ "$(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null)" = installed ]
   fi
+}
+
+install_with_apt() {
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq "$@"
+  ok "Installed: $*"
 }

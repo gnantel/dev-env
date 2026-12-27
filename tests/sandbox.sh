@@ -11,7 +11,7 @@ create_sandbox() {
   touch "$CALLS"
   suppress_ubuntu_sudo_hint
   local command_name
-  for command_name in sudo apt-get brew curl tmux; do
+  for command_name in sudo apt-get apt-cache brew curl gh tmux; do
     fake "$command_name" 'exit 0'
   done
   fake dpkg-query 'exit 1'

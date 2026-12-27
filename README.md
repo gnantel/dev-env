@@ -36,6 +36,7 @@ Homebrew:
 | Package manager | apt | apt | Homebrew |
 | Common utilities (curl, jq, tree, wget and similar) | ✓ | ✓ | ✓ |
 | Git with my defaults | ✓ | ✓ | ✓ |
+| GitHub CLI | ✓ | ✓ | ✓ |
 | tmux, with sessions restored after a restart | ✓ | ✓ | ✓ |
 | `~/.local/bin` on the PATH | ✓ | ✓ | ✓ |
 | Coloured `ls` | ✓ | ✓ | ✓ |
@@ -45,6 +46,9 @@ Shell integration works in bash and zsh; your login shell is used.
 
 Git asks for your name and email if they aren't set. They are never stored in
 this repository.
+
+If you aren't logged in to GitHub, the install starts the login in your browser.
+Git then uses that login.
 
 ## How it is organised
 
