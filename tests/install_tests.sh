@@ -57,7 +57,7 @@ installed_components() {
 test_optional_components_are_only_listed() {
   fake uname 'echo Linux'
   check "they are listed" grep -q "Optional components.*ssh-keychain" <<< "$(install_dev_env)"
-  check "they are not installed" has_no_call "install .*keychain"
+  check "they are not installed" has_no_call "install .*(keychain|docker)"
 }
 
 test_unknown_component_is_refused() {
