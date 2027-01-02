@@ -4,24 +4,13 @@
 # shellcheck shell=bash
 
 install_github_cli() {
-  if [ "$PLATFORM" = macos ] || has_github_cli_apt_repository; then
+  if [ "$PLATFORM" = macos ]; then
     install_packages gh
   else
-    add_github_cli_apt_repository
-    install_with_apt gh # also replaces Ubuntu's version
+    install_from_apt_repository github-cli.gpg \
+      https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+      "https://cli.github.com/packages stable main" gh
   fi
-}
-
-has_github_cli_apt_repository() { [[ "$(apt-cache policy gh)" == *cli.github.com* ]]; }
-
-add_github_cli_apt_repository() {
-  local keyring=/etc/apt/keyrings/githubcli-archive-keyring.gpg
-  install_packages curl
-  sudo mkdir -p -m 755 /etc/apt/keyrings
-  curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee "$keyring" >/dev/null
-  sudo chmod go+r "$keyring"
-  sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null \
-    <<< "deb [arch=$(dpkg --print-architecture) signed-by=$keyring] https://cli.github.com/packages stable main"
 }
 
 use_github_cli_for_git_credentials() {

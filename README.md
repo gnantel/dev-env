@@ -60,6 +60,7 @@ These are installed only by name, for example `~/dev-env/install.sh ssh-keychain
 | Component | What it does |
 |---|---|
 | `copilot-cli` | GitHub Copilot CLI |
+| `docker` | Docker Engine with Docker Compose, without `sudo`, on Ubuntu and WSL. This gives your user root-level access to the machine, through the `docker` group |
 | `ssh-keychain` | Asks for the passphrase of `~/.ssh/id_ed25519` once per reboot, or once ever on macOS |
 | `tunnel` | Runs named SSH port forwards in the background: `tunnel start <name> <host> <local_port> [remote_port]`, `tunnel list`, `tunnel stop <name>` |
 
